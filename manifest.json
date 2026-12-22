@@ -1,7 +1,7 @@
 {
-    "name": "BinaryTools",
-    "short_name": "BinaryTools",
-    "description": "BinaryTools offers a straightforward platform and ultimate trading tools for engaging in deriv markets.",
+    "name": "Flip Trades",
+    "short_name": "Flip Trades",
+    "description": "Flip Trades — trading automation tools and workspace for Deriv users.",
     "id": "/",
     "start_url": ".",
     "display": "standalone",
