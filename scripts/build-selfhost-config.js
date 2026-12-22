@@ -24,7 +24,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const STATIC_DIR = path.join(ROOT, 'static', 'js');
 
-const PORTAL_URL = 'https://fliptrades.site';
+const PORTAL_URL = 'https://www.fliptrades.site';
 const OAUTH_CLIENT_ID = '35jdllf5dF2IQdK3xsRAv';
 const LEGACY_APP_ID = '65555';
 const SOURCE_NAMES = ['index.52e00649.js'];
