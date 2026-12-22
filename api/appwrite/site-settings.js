@@ -68,6 +68,13 @@ async function queryAppwrite(host, env) {
     return doc || null;
 }
 
+const FLIPTRADES_BRAND = Object.freeze({
+    name: 'Flip Trades',
+    brandName: 'Flip Trades',
+    platformName: 'Flip Trades',
+    siteTitle: 'Flip Trades',
+});
+
 const FLIPTRADES_DESIGN = Object.freeze({
     tabNavigationStyle: 'pills',
     botCardStyle: 'gradient',
@@ -78,17 +85,33 @@ function shape(doc, host) {
     const isFlipTrades = host === 'fliptrades.site';
     if (doc) {
         const copy = { ...doc };
-        if (isFlipTrades) Object.assign(copy, FLIPTRADES_DESIGN);
+        if (isFlipTrades) {
+            Object.assign(copy, FLIPTRADES_BRAND, FLIPTRADES_DESIGN);
+            // The app merges settingsJson over document fields, so override it too.
+            try {
+                const settings = typeof copy.settingsJson === 'string'
+                    ? JSON.parse(copy.settingsJson || '{}')
+                    : (copy.settingsJson || {});
+                if (settings && typeof settings === 'object' && !Array.isArray(settings)) {
+                    Object.assign(settings, FLIPTRADES_BRAND, FLIPTRADES_DESIGN);
+                    copy.settingsJson = JSON.stringify(settings);
+                }
+            } catch {
+                copy.settingsJson = JSON.stringify({ ...FLIPTRADES_BRAND, ...FLIPTRADES_DESIGN });
+            }
+        }
         if (copy.$createdAt) copy.createdAt = copy.$createdAt;
         return copy;
     }
+    const fallbackBrand = isFlipTrades ? 'Flip Trades' : 'Dylantrades';
     const fallback = {
-        name: 'Dylantrades',
-        brandName: 'Dylantrades',
+        name: fallbackBrand,
+        brandName: fallbackBrand,
+        platformName: fallbackBrand,
         domainList: host,
         domains: [host, `www.${host}`],
         suspended: false,
-        siteTitle: 'Dylantrades',
+        siteTitle: fallbackBrand,
         appId: LEGACY_APP_ID,
         legacyAppId: LEGACY_APP_ID,
         legacy_app_id: LEGACY_APP_ID,
@@ -99,7 +122,7 @@ function shape(doc, host) {
         portalUrl: PORTAL,
         signupUrl: 'https://track.deriv.com/_2yZaBZhr48dMjdsyM5hasGNd7ZgqdRLk/1/',
     };
-    if (isFlipTrades) Object.assign(fallback, FLIPTRADES_DESIGN);
+    if (isFlipTrades) Object.assign(fallback, FLIPTRADES_BRAND, FLIPTRADES_DESIGN);
     return fallback;
 }
 
