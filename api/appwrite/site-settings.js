@@ -27,7 +27,7 @@ const FALLBACK = {
 
 const OAUTH_CLIENT_ID = '35jdllf5dF2IQdK3xsRAv';
 const LEGACY_APP_ID = 65555;
-const PORTAL = 'https://dylantrades.site';
+const PORTAL = 'https://fliptrades.site';
 
 function json(res, status, body) {
     res.statusCode = status;
@@ -102,7 +102,7 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'GET') return json(res, 405, { ok: false, error: 'method_not_allowed' });
 
-    const url = new URL(req.url, `https://${req.headers.host || 'dylantrades.site'}`);
+    const url = new URL(req.url, `https://${req.headers.host || 'fliptrades.site'}`);
     const host = normaliseHost(url.searchParams.get('hostname') || req.headers.host);
 
     let doc = null;
