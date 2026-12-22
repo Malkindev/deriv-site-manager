@@ -6,7 +6,7 @@
  * build time. There is no runtime config file and no source in this repo, so we
  * derive a patched copy of the bundle at build time:
  *
- *   - PORTAL_URL  -> this site's own origin (dylantrades.site), so the app talks
+ *   - PORTAL_URL  -> this site's own origin (fliptrades.site), so the app talks
  *                    to /api/appwrite/* on its own domain instead of the vendor's
  *   - CLIENT_ID   -> the operator's Deriv app id, used as the OAuth fallback
  *   - app id      -> defaulted so the app boots with a valid id on first run
@@ -24,7 +24,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const STATIC_DIR = path.join(ROOT, 'static', 'js');
 
-const PORTAL_URL = 'https://dylantrades.site';
+const PORTAL_URL = 'https://fliptrades.site';
 const OAUTH_CLIENT_ID = '35jdllf5dF2IQdK3xsRAv';
 const LEGACY_APP_ID = '65555';
 const SOURCE_NAMES = ['index.52e00649.js'];
