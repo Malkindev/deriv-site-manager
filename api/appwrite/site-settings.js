@@ -25,7 +25,8 @@ const FALLBACK = {
     collectionId: 'sites',
 };
 
-const APP_ID = '34J0u7zObmeCX5lnl8zm7';
+const OAUTH_CLIENT_ID = '35jdllf5dF2IQdK3xsRAv';
+const LEGACY_APP_ID = 65555;
 const PORTAL = 'https://dylantrades.site';
 
 function json(res, status, body) {
@@ -80,9 +81,12 @@ function shape(doc, host) {
         domains: [host, `www.${host}`],
         suspended: false,
         siteTitle: 'Dylantrades',
-        appId: APP_ID,
-        newAppId: APP_ID,
-        new_app_id: APP_ID,
+        appId: LEGACY_APP_ID,
+        legacyAppId: LEGACY_APP_ID,
+        legacy_app_id: LEGACY_APP_ID,
+        newAppId: OAUTH_CLIENT_ID,
+        new_app_id: OAUTH_CLIENT_ID,
+        oauthClientId: OAUTH_CLIENT_ID,
         oauthScope: 'trade',
         portalUrl: PORTAL,
         signupUrl: 'https://track.deriv.com/_2yZaBZhr48dMjdsyM5hasGNd7ZgqdRLk/1/',
