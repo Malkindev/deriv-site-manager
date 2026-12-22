@@ -25,7 +25,8 @@ const ROOT = path.resolve(__dirname, '..');
 const STATIC_DIR = path.join(ROOT, 'static', 'js');
 
 const PORTAL_URL = 'https://dylantrades.site';
-const APP_ID = '34J0u7zObmeCX5lnl8zm7';
+const OAUTH_CLIENT_ID = '35jdllf5dF2IQdK3xsRAv';
+const LEGACY_APP_ID = '65555';
 const SOURCE_NAMES = ['index.52e00649.js'];
 
 function findSource() {
@@ -64,9 +65,9 @@ function main() {
     report.push(`PORTAL_URL -> ${PORTAL_URL} (${portal.count} sites)`);
 
     // 2. OAuth client id fallback (compiled CLIENT_ID never set).
-    const client = replaceAll(code, '.CLIENT_ID||', `.CLIENT_ID||"${APP_ID}"||`, 'CLIENT_ID');
+    const client = replaceAll(code, '.CLIENT_ID||', `.CLIENT_ID||"${OAUTH_CLIENT_ID}"||`, 'CLIENT_ID');
     code = client.value;
-    report.push(`CLIENT_ID fallback -> ${APP_ID} (${client.count} sites)`);
+    report.push(`CLIENT_ID fallback -> ${OAUTH_CLIENT_ID} (${client.count} sites)`);
 
     // 3. OAuth redirect URI must match the URL verified with Deriv exactly.
     //    The bundle hard-codes `${window.location.origin}/`. Point it at /callback.
@@ -81,11 +82,11 @@ function main() {
 
     // 4. Seed a default app id so the very first boot has a usable id instead of
     //    null (the app only writes config.app_id once site settings have loaded).
-    const seed = `(function(){try{var k="config.app_id";localStorage.getItem(k)||localStorage.setItem(k,"${APP_ID}")}catch(e){}})();`;
+    const seed = `(function(){try{var c="${OAUTH_CLIENT_ID}",l="${LEGACY_APP_ID}";localStorage.setItem("config.new_app_id",c);["config.app_id","config.legacy_app_id"].forEach(function(k){var v=localStorage.getItem(k);if(!v||!/^[0-9]+$/.test(v)||v==="34"||v==="35")localStorage.setItem(k,l)})}catch(e){}})();`;
     code = seed + code;
-    report.push(`DEFAULT_APP_ID seeded -> ${APP_ID}`);
+    report.push(`DEFAULT_OAUTH_CLIENT_ID seeded -> ${OAUTH_CLIENT_ID}; legacy app_id -> ${LEGACY_APP_ID}`);
 
-    const outPath = path.join(STATIC_DIR, `index.selfhosted.${APP_ID}.js`);
+    const outPath = path.join(STATIC_DIR, `index.selfhosted.${OAUTH_CLIENT_ID}.js`);
     fs.writeFileSync(outPath, code);
 
     // 5. Point index.html at the patched bundle.
