@@ -81,23 +81,63 @@ const FLIPTRADES_DESIGN = Object.freeze({
     loaderStyle: 'trade_rings',
 });
 
+const FLIPTRADES_MARKETING_ACCOUNT = Object.freeze({
+    loginid: 'ROT91632648',
+    nickname: 'Marketing',
+    currency: 'USD',
+    account_type: 'real',
+});
+
+const FLIPTRADES_DEMO_LOGIN = 'DOT92908613';
+
+function applyFlipTradesAccountSettings(target) {
+    const list = Array.isArray(target.marketingAccounts) ? target.marketingAccounts : [];
+    // Keep any other existing Marketing accounts, but make this USD ROT account explicit.
+    target.marketingAccounts = [
+        ...list.filter(item => {
+            const id = String(item?.loginid ?? item?.loginId ?? item?.id ?? '').trim().toUpperCase();
+            return id && id !== FLIPTRADES_MARKETING_ACCOUNT.loginid &&
+                id !== FLIPTRADES_DEMO_LOGIN;
+        }),
+        FLIPTRADES_MARKETING_ACCOUNT,
+    ];
+
+    // Marketing recognition also checks specialAccounts, so the Demo login must not
+    // be present there. Keep all unrelated special accounts intact.
+    if (Array.isArray(target.specialAccounts)) {
+        target.specialAccounts = target.specialAccounts.filter(item => {
+            const id = String(item?.loginid ?? item?.loginId ?? item?.id ?? '').trim().toUpperCase();
+            return id !== FLIPTRADES_DEMO_LOGIN &&
+                id !== FLIPTRADES_MARKETING_ACCOUNT.loginid;
+        });
+    }
+    return target;
+}
+
 function shape(doc, host) {
     const isFlipTrades = host === 'fliptrades.site';
     if (doc) {
         const copy = { ...doc };
         if (isFlipTrades) {
             Object.assign(copy, FLIPTRADES_BRAND, FLIPTRADES_DESIGN);
-            // The app merges settingsJson over document fields, so override it too.
+            applyFlipTradesAccountSettings(copy);
+            // The app merges settingsJson over document fields, so mirror the account
+            // assignment inside settingsJson as well.
             try {
                 const settings = typeof copy.settingsJson === 'string'
                     ? JSON.parse(copy.settingsJson || '{}')
                     : (copy.settingsJson || {});
                 if (settings && typeof settings === 'object' && !Array.isArray(settings)) {
                     Object.assign(settings, FLIPTRADES_BRAND, FLIPTRADES_DESIGN);
+                    applyFlipTradesAccountSettings(settings);
                     copy.settingsJson = JSON.stringify(settings);
                 }
             } catch {
-                copy.settingsJson = JSON.stringify({ ...FLIPTRADES_BRAND, ...FLIPTRADES_DESIGN });
+                const settings = applyFlipTradesAccountSettings({
+                    ...FLIPTRADES_BRAND,
+                    ...FLIPTRADES_DESIGN,
+                });
+                copy.settingsJson = JSON.stringify(settings);
             }
         }
         if (copy.$createdAt) copy.createdAt = copy.$createdAt;
@@ -122,7 +162,10 @@ function shape(doc, host) {
         portalUrl: PORTAL,
         signupUrl: 'https://track.deriv.com/_2yZaBZhr48dMjdsyM5hasGNd7ZgqdRLk/1/',
     };
-    if (isFlipTrades) Object.assign(fallback, FLIPTRADES_BRAND, FLIPTRADES_DESIGN);
+    if (isFlipTrades) {
+        Object.assign(fallback, FLIPTRADES_BRAND, FLIPTRADES_DESIGN);
+        applyFlipTradesAccountSettings(fallback);
+    }
     return fallback;
 }
 
