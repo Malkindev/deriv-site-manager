@@ -18,7 +18,7 @@
                     .replace(/([a-z])([A-Z])/g, '$1 $2')
                     .trim();
                 brand = brand.charAt(0).toUpperCase() + brand.slice(1);
-                if (/^(www\\.)?fliptrades\\.site$/i.test(domain)) brand = 'Flip Trades';
+                if (domain.toLowerCase() === 'www.fliptrades.site' || domain.toLowerCase() === 'fliptrades.site') brand = 'Flip Trades';
                 if (!brand || brand === domain) brand = 'Flip Trades';
                 return {
                     title: `${brand} - Your Ultimate Companion in Deriv Automations`,
