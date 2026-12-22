@@ -68,13 +68,21 @@ async function queryAppwrite(host, env) {
     return doc || null;
 }
 
+const FLIPTRADES_DESIGN = Object.freeze({
+    tabNavigationStyle: 'pills',
+    botCardStyle: 'gradient',
+    loaderStyle: 'trade_rings',
+});
+
 function shape(doc, host) {
+    const isFlipTrades = host === 'fliptrades.site';
     if (doc) {
         const copy = { ...doc };
+        if (isFlipTrades) Object.assign(copy, FLIPTRADES_DESIGN);
         if (copy.$createdAt) copy.createdAt = copy.$createdAt;
         return copy;
     }
-    return {
+    const fallback = {
         name: 'Dylantrades',
         brandName: 'Dylantrades',
         domainList: host,
@@ -91,6 +99,8 @@ function shape(doc, host) {
         portalUrl: PORTAL,
         signupUrl: 'https://track.deriv.com/_2yZaBZhr48dMjdsyM5hasGNd7ZgqdRLk/1/',
     };
+    if (isFlipTrades) Object.assign(fallback, FLIPTRADES_DESIGN);
+    return fallback;
 }
 
 module.exports = async (req, res) => {
