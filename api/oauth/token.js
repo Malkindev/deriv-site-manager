@@ -6,7 +6,7 @@
  * The app posts { grant_type, client_id, code, redirect_uri, code_verifier }
  * here (TOKEN_EXCHANGE_ENDPOINT is "/api/oauth/token"). Proxying through this
  * domain keeps the exchange same-origin, so no CORS prompt, and it works with
- * the app id registered for https://www.dylantrades.site/callback.
+ * the app id registered for https://www.fliptrades.site/callback.
  *
  * Deriv is a public PKCE client: the client_id travels in this request anyway,
  * and no client secret is required or stored.
