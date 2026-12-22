@@ -18,7 +18,8 @@
                     .replace(/([a-z])([A-Z])/g, '$1 $2')
                     .trim();
                 brand = brand.charAt(0).toUpperCase() + brand.slice(1);
-                if (!brand || brand === domain) brand = 'D-Bot'; // fallback
+                if (/^(www\\.)?fliptrades\\.site$/i.test(domain)) brand = 'Flip Trades';
+                if (!brand || brand === domain) brand = 'Flip Trades';
                 return {
                     title: `${brand} - Your Ultimate Companion in Deriv Automations`,
                     description: `Create and automate trading strategies with ${brand}. No coding skills required. Start building your bot today.`,
@@ -60,12 +61,12 @@
             })();
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="title" content="Your Ultimate Companion in Deriv Automations" />
+        <meta name="title" content="Flip Trades — trading automation tools and workspace." />
         <meta
             name="description"
-            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
+            content="Flip Trades provides trading automation tools and a workspace for Deriv users."
         />
-        <meta property="og:title" content="D-Bot" />
+        <meta property="og:title" content="Flip Trades" />
         <meta
             property="og:description"
             content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
@@ -75,14 +76,14 @@
             {
                 "@context": "https://schema.org",
                 "@type": "WebApplication",
-                "name": "BinaryTool",
-                "description": "Your Ultimate Companion in Deriv Automations",
+                "name": "Flip Trades",
+                "description": "Flip Trades — trading automation tools and workspace.",
                 "url": "",
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "Web Browser"
             }
         </script>
-        <title>Build a trading bot without coding | D-Bot.</title>
+        <title>Flip Trades | Trading Automation Workspace</title>
         <style>
             :root {
                 font-size: 62.5%;
