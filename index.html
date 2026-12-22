@@ -120,13 +120,19 @@
                 } catch (err) {}
             })();
         </script>
-        <!-- Default OAuth app id for this deployment, seeded before the app bundle runs. -->
+        <!-- Deriv OAuth client ID and separate numeric legacy WebSocket App ID. -->
         <script>
             (function () {
                 try {
-                    if (!localStorage.getItem('config.app_id')) {
-                        localStorage.setItem('config.app_id', '35jdllf5dF2IQdK3xsRAv');
-                    }
+                    var clientId = '35jdllf5dF2IQdK3xsRAv';
+                    var legacyAppId = '65555';
+                    localStorage.setItem('config.new_app_id', clientId);
+                    ['config.app_id', 'config.legacy_app_id'].forEach(function (key) {
+                        var value = localStorage.getItem(key);
+                        if (!value || !/^\d+$/.test(value) || value === '34' || value === '35') {
+                            localStorage.setItem(key, legacyAppId);
+                        }
+                    });
                 } catch (err) {}
             })();
         </script>
