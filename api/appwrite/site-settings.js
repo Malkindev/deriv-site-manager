@@ -27,7 +27,7 @@ const FALLBACK = {
 
 const OAUTH_CLIENT_ID = '35jdllf5dF2IQdK3xsRAv';
 const LEGACY_APP_ID = 65555;
-const PORTAL = 'https://fliptrades.site';
+const PORTAL = 'https://www.fliptrades.site';
 
 function json(res, status, body) {
     res.statusCode = status;
