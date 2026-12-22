@@ -71,7 +71,7 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'GET') return json(res, 405, { ok: false, error: 'method_not_allowed' });
 
-    const url = new URL(req.url, `https://${req.headers.host || 'dylantrades.site'}`);
+    const url = new URL(req.url, `https://${req.headers.host || 'www.fliptrades.site'}`);
     const host = normaliseHost(url.searchParams.get('hostname') || req.headers.host);
     const enforced = String(process.env.ENTITLEMENT_ENFORCED || '').toLowerCase() === 'true';
 
